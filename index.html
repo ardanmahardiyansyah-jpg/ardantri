@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV Futuristik | ARDAN TRI MAHARDIANSYAH</title>
+    <!-- Tailwind CSS 3 CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts Inter & Orbitron -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        tech: ['Orbitron', 'sans-serif'],
+                    },
+                    colors: {
+                        cyber: {
+                            accent: '#fbbf24',
+                            dark: '#07070a',
+                            panel: '#0d0d15',
+                            border: 'rgba(255, 255, 255, 0.08)'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#07070a] text-slate-100 min-h-screen relative overflow-x-hidden font-sans pb-12">
+
+    <!-- CANVAS CYBER BACKGROUND -->
+    <canvas id="cyber-grid-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- CONTENT PORTAL -->
+    <main class="max-w-6xl mx-auto px-4 pt-8 md:pt-12 relative z-10 space-y-6">
+
+        <!-- HEADER HUD -->
+        <header class="p-3 bg-[#0d0d15]/95 border border-[rgba(255,255,255,0.08)] rounded-xl flex flex-col md:flex-row justify-between items-center gap-3 shadow-[0_0_15px_rgba(0,0,0,0.5)]">
+            <div class="flex items-center space-x-3">
+                <span class="relative flex h-3 w-3">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+                </span>
+                <span class="font-mono text-xs text-slate-400 uppercase tracking-widest">
+                    SYSTEM STATUS: <span class="text-emerald-400 font-bold">ONLINE & OPEN FOR WORK</span>
+                </span>
+            </div>
+            <div class="flex items-center space-x-4 font-mono text-xs text-slate-400">
+                <span>SECTOR: <span class="text-cyber-accent font-bold">#ARDAN-3107</span></span>
+                <span class="hidden sm:inline">|</span>
+                <span id="digital-clock" class="text-cyber-accent">SYSTEM LOADING...</span>
+            </div>
+        </header>
+
+        <!-- MAIN BIOPORT CARD -->
+        <section class="relative p-6 md:p-8 bg-[#0d0d15]/95 border border-cyber-accent/20 rounded-2xl shadow-[0_0_30px_rgba(0,0,0,0.6)] overflow-hidden">
+            <div class="absolute right-0 top-0 w-96 h-96 bg-radial-gradient opacity-10 pointer-events-none rounded-full"></div>
+            
+            <div class="flex flex-col md:flex-row gap-6 md:gap-8 items-center md:items-start relative z-10">
+                <!-- PHOTO/SECURE AVATAR -->
+                <div class="relative">
+                    <div class="w-36 h-36 rounded-2xl border-2 border-cyber-accent/40 p-1 shadow-[0_0_15px_rgba(var(--cyber-shadow),0.15)] bg-slate-900/60 flex items-center justify-center overflow-hidden">
+                        <div class="w-full h-full rounded-xl bg-black flex flex-col items-center justify-center relative">
+                            <div class="w-12 h-12 rounded-full border border-cyber-accent/30 flex items-center justify-center text-cyber-accent mb-2">
+                                <i data-lucide="user" class="h-6 w-6"></i>
+                            </div>
+                            <span class="text-[9px] font-mono text-slate-500 tracking-wider">CYBER SECURE</span>
+                            <span class="text-[10px] font-mono text-cyber-accent font-semibold uppercase mt-0.5">LEVEL 01</span>
+                            
+                            <!-- Corners decoration -->
+                            <div class="absolute top-0 left-0 w-2.5 h-2.5 border-t border-l border-cyber-accent/60"></div>
+                            <div class="absolute top-0 right-0 w-2.5 h-2.5 border-t border-r border-cyber-accent/60"></div>
+                            <div class="absolute bottom-0 left-0 w-2.5 h-2.5 border-b border-l border-cyber-accent/60"></div>
+                            <div class="absolute bottom-0 right-0 w-2.5 h-2.5 border-b border-r border-cyber-accent/60"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BIODATA LABELS -->
+                <div class="flex-1 text-center md:text-left space-y-4">
+                    <div>
+                        <span class="text-[10px] font-mono tracking-[0.25em] text-cyber-accent font-bold uppercase block">INIT_BIOGRAPHIC_PORTAL</span>
+                        <h1 class="text-3xl md:text-4xl font-extrabold font-tech tracking-wider text-white uppercase mt-1">
+                            ARDAN TRI MAHARDIANSYAH
+                        </h1>
+                        <p class="text-xs font-mono text-slate-400 mt-2 flex items-center justify-center md:justify-start gap-1.5">
+                            <i data-lucide="sparkles" class="h-3.5 w-3.5 text-cyber-accent animate-spin-slow"></i>
+                            POSITION TARGET: <span class="text-slate-200 font-bold border-b border-cyber-accent/30 pb-0.5">Junior Web Developer / Frontend Specialist</span>
+                        </p>
+                    </div>
+
+                    <!-- BIO TILES -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 max-w-2xl mt-4">
+                        <div class="p-3 rounded-lg bg-slate-900/40 border border-slate-800 flex items-center space-x-3 text-left">
+                            <i data-lucide="map-pin" class="h-5 w-5 text-cyber-accent shrink-0"></i>
+                            <div class="min-w-0">
+                                <div class="text-[9px] font-mono text-slate-500 uppercase tracking-widest">DOMISILI</div>
+                                <div class="text-xs text-slate-300 truncate font-medium">Kramatwatu Rt05/01 Belakang Kecamatan Kramatwatu No.80</div>
+                            </div>
+                        </div>
+                        <div class="p-3 rounded-lg bg-slate-900/40 border border-slate-800 flex items-center space-x-3 text-left">
+                            <i data-lucide="phone" class="h-5 w-5 text-cyber-accent shrink-0"></i>
+                            <div class="min-w-0">
+                                <div class="text-[9px] font-mono text-slate-500 uppercase tracking-widest">WHATSAPP</div>
+                                <a href="https://wa.me/082123713055" target="_blank" class="text-xs text-slate-300 truncate font-medium hover:text-cyber-accent transition-colors block">082123713055</a>
+                            </div>
+                        </div>
+                        <div class="p-3 rounded-lg bg-slate-900/40 border border-slate-800 flex items-center space-x-3 text-left sm:col-span-2 md:col-span-1">
+                            <i data-lucide="mail" class="h-5 w-5 text-cyber-accent shrink-0"></i>
+                            <div class="min-w-0">
+                                <div class="text-[9px] font-mono text-slate-500 uppercase tracking-widest">EMAIL</div>
+                                <a href="mailto:Ardantri76@gmail.com" class="text-xs text-slate-300 truncate font-medium hover:text-cyber-accent transition-colors block">Ardantri76@gmail.com</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB NAVIGATION -->
+        <div class="flex border-b border-slate-800 gap-1 overflow-x-auto pb-1">
+            <button onclick="switchTab('profile')" id="btn-profile" class="tab-button active px-4 py-2.5 rounded-t-lg font-mono text-xs tracking-wider transition-all duration-300 flex items-center space-x-2 border-t border-x border-[#cyber-accent] bg-[#0d0d15] text-white font-bold">
+                <i data-lucide="cpu" class="h-4 w-4"></i>
+                <span>NEURAL PROFILE</span>
+            </button>
+            <button onclick="switchTab('skills')" id="btn-skills" class="tab-button px-4 py-2.5 rounded-t-lg font-mono text-xs tracking-wider transition-all duration-300 flex items-center space-x-2 text-slate-400 hover:text-slate-200">
+                <i data-lucide="layers" class="h-4 w-4"></i>
+                <span>CORE ABILITIES</span>
+            </button>
+            <button onclick="switchTab('timeline')" id="btn-timeline" class="tab-button px-4 py-2.5 rounded-t-lg font-mono text-xs tracking-wider transition-all duration-300 flex items-center space-x-2 text-slate-400 hover:text-slate-200">
+                <i data-lucide="calendar" class="h-4 w-4"></i>
+                <span>CHRONOLOGY</span>
+            </button>
+            <button onclick="switchTab('projects')" id="btn-projects" class="tab-button px-4 py-2.5 rounded-t-lg font-mono text-xs tracking-wider transition-all duration-300 flex items-center space-x-2 text-slate-400 hover:text-slate-200">
+                <i data-lucide="terminal" class="h-4 w-4"></i>
+                <span>PROJECTS</span>
+            </button>
+        </div>
+
+        <!-- MAIN SUB-PANEL DOCK -->
+        <div class="p-6 bg-[#0d0d15]/95 border border-cyber-accent/15 rounded-xl shadow-[0_0_20px_rgba(0,0,0,0.5)]">
+            
+            <!-- PANEL 1: NEURAL PROFILE -->
+            <div id="panel-profile" class="tab-panel space-y-6">
+                <div class="space-y-3">
+                    <div class="flex items-center space-x-2">
+                        <i data-lucide="terminal" class="h-4 w-4 text-cyber-accent"></i>
+                        <h3 class="text-xs font-mono uppercase tracking-widest text-slate-300 font-bold">DESKRIPSI DIRI / SUMMARY</h3>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900/30 border border-slate-800/60 relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-0.5 h-full bg-cyber-accent"></div>
+                        <p class="text-sm leading-relaxed text-slate-300 font-sans italic">
+                            "Saya adalah lulusan SMAN 3 Kota Serang jurusan IPS tahun 2021 yang memiliki ketertarikan tinggi di bidang teknologi visual, Web Development, dan desain antarmuka futuristik. Berdedikasi tinggi untuk mempelajari teknologi web modern seperti HTML5, Tailwind CSS, JavaScript, dan framework interaktif, serta memiliki kemampuan komunikasi, adaptasi cepat, dan kerja sama tim yang solid untuk memberikan hasil kerja yang presisi dan inovatif."
+                        </p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="p-4 rounded-xl bg-slate-900/20 border border-slate-850 space-y-3">
+                        <div class="text-xs font-mono text-slate-400 uppercase tracking-widest border-b border-slate-800 pb-1.5 flex justify-between items-center">
+                            <span>METADATA BIOMETRIK</span>
+                            <i data-lucide="user" class="h-3.5 w-3.5 text-slate-500"></i>
+                        </div>
+                        <div class="space-y-2 text-sm text-slate-300">
+                          <div class="flex justify-between"><span class="text-slate-500 font-mono text-xs">TEMPAT LAHIR</span><span class="font-bold">Serang</span></div>
+                          <div class="flex justify-between"><span class="text-slate-500 font-mono text-xs">TANGGAL LAHIR</span><span class="font-bold">31 Juli 2002</span></div>
+                          <div class="flex justify-between"><span class="text-slate-500 font-mono text-xs">PENDIDIKAN</span><span class="font-bold text-emerald-400">SMA IPS</span></div>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-slate-900/20 border border-slate-850 space-y-3">
+                        <div class="text-xs font-mono text-slate-400 uppercase tracking-widest border-b border-slate-800 pb-1.5 flex justify-between items-center">
+                            <span>JARINGAN PORTAL</span>
+                            <i data-lucide="globe" class="h-3.5 w-3.5 text-slate-500"></i>
+                        </div>
+                        <div class="space-y-2 text-xs font-mono text-slate-300">
+                          <div class="flex justify-between"><span>LINKEDIN</span><a href="https://linkedin.com/in/ardan-tri-m" target="_blank" class="hover:text-cyber-accent text-slate-300">Hubungi <i data-lucide="external-link" class="h-3 w-3 inline"></i></a></div>
+                          <div class="flex justify-between"><span>GITHUB</span><a href="https://github.com/ardantri76" target="_blank" class="hover:text-cyber-accent text-slate-300">Kunjungi <i data-lucide="external-link" class="h-3 w-3 inline"></i></a></div>
+                          <div class="flex justify-between"><span>PORTFOLIO</span><a href="https://ardan-mahardiansyah.tech" target="_blank" class="hover:text-cyber-accent text-slate-300">Akses <i data-lucide="external-link" class="h-3 w-3 inline"></i></a></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PANEL 2: SKILLS -->
+            <div id="panel-skills" class="tab-panel hidden space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-2 border-b border-slate-805 pb-2">
+                            <i data-lucide="cpu" class="h-4 w-4 text-cyber-accent"></i>
+                            <h4 class="text-xs font-mono uppercase tracking-widest text-slate-200 font-bold">HARD SKILL DECK</h4>
+                        </div>
+                        <div class="space-y-4">
+                            
+                            <div class="space-y-1">
+                                <div class="flex justify-between text-xs font-mono">
+                                    <span class="text-slate-300">HTML5 & CSS3 Development</span>
+                                    <span class="text-cyber-accent font-bold">ACTIVE</span>
+                                </div>
+                                <div class="h-1.5 w-full bg-slate-950 rounded-full overflow-hidden border border-slate-900">
+                                    <div class="h-full bg-cyber-accent shadow-[0_0_8px_#fbbf24] rounded-full" style="width: 85%"></div>
+                                </div>
+                            </div>
+                            <div class="space-y-1">
+                                <div class="flex justify-between text-xs font-mono">
+                                    <span class="text-slate-300">Tailwind CSS Layouts</span>
+                                    <span class="text-cyber-accent font-bold">ACTIVE</span>
+                                </div>
+                                <div class="h-1.5 w-full bg-slate-950 rounded-full overflow-hidden border border-slate-900">
+                                    <div class="h-full bg-cyber-accent shadow-[0_0_8px_#fbbf24] rounded-full" style="width: 85%"></div>
+                                </div>
+                            </div>
+                            <div class="space-y-1">
+                                <div class="flex justify-between text-xs font-mono">
+                                    <span class="text-slate-300">JavaScript ES6+</span>
+                                    <span class="text-cyber-accent font-bold">ACTIVE</span>
+                                </div>
+                                <div class="h-1.5 w-full bg-slate-950 rounded-full overflow-hidden border border-slate-900">
+                                    <div class="h-full bg-cyber-accent shadow-[0_0_8px_#fbbf24] rounded-full" style="width: 85%"></div>
+                                </div>
+                            </div>
+                            <div class="space-y-1">
+                                <div class="flex justify-between text-xs font-mono">
+                                    <span class="text-slate-300">Responsive Web Design</span>
+                                    <span class="text-cyber-accent font-bold">ACTIVE</span>
+                                </div>
+                                <div class="h-1.5 w-full bg-slate-950 rounded-full overflow-hidden border border-slate-900">
+                                    <div class="h-full bg-cyber-accent shadow-[0_0_8px_#fbbf24] rounded-full" style="width: 85%"></div>
+                                </div>
+                            </div>
+                            <div class="space-y-1">
+                                <div class="flex justify-between text-xs font-mono">
+                                    <span class="text-slate-300">Git & Cloud Deployments</span>
+                                    <span class="text-cyber-accent font-bold">ACTIVE</span>
+                                </div>
+                                <div class="h-1.5 w-full bg-slate-950 rounded-full overflow-hidden border border-slate-900">
+                                    <div class="h-full bg-cyber-accent shadow-[0_0_8px_#fbbf24] rounded-full" style="width: 85%"></div>
+                                </div>
+                            </div>
+                            <div class="space-y-1">
+                                <div class="flex justify-between text-xs font-mono">
+                                    <span class="text-slate-300">UI/UX Wireframing</span>
+                                    <span class="text-cyber-accent font-bold">ACTIVE</span>
+                                </div>
+                                <div class="h-1.5 w-full bg-slate-950 rounded-full overflow-hidden border border-slate-900">
+                                    <div class="h-full bg-cyber-accent shadow-[0_0_8px_#fbbf24] rounded-full" style="width: 85%"></div>
+                                </div>
+                            </div>
+                            <div class="space-y-1">
+                                <div class="flex justify-between text-xs font-mono">
+                                    <span class="text-slate-300">Graphic Design Basics</span>
+                                    <span class="text-cyber-accent font-bold">ACTIVE</span>
+                                </div>
+                                <div class="h-1.5 w-full bg-slate-950 rounded-full overflow-hidden border border-slate-900">
+                                    <div class="h-full bg-cyber-accent shadow-[0_0_8px_#fbbf24] rounded-full" style="width: 85%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="space-y-4">
+                            <div class="flex items-center space-x-2 border-b border-slate-800 pb-2">
+                                <i data-lucide="layers" class="h-4 w-4 text-cyber-accent"></i>
+                                <h4 class="text-xs font-mono uppercase tracking-widest text-slate-200 font-bold">SOFT SKILLS</h4>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                
+                                <span class="text-xs px-3 py-1.5 rounded-full bg-slate-900 border border-slate-800 hover:border-cyber-accent/50 hover:text-cyber-accent transition-colors">
+                                    🧠 Komunikasi & Kerja Sama Tim
+                                </span>
+                                <span class="text-xs px-3 py-1.5 rounded-full bg-slate-900 border border-slate-800 hover:border-cyber-accent/50 hover:text-cyber-accent transition-colors">
+                                    🧠 Pemecahan Masalah (Problem Solving)
+                                </span>
+                                <span class="text-xs px-3 py-1.5 rounded-full bg-slate-900 border border-slate-800 hover:border-cyber-accent/50 hover:text-cyber-accent transition-colors">
+                                    🧠 Kemauan Belajar yang Tinggi
+                                </span>
+                                <span class="text-xs px-3 py-1.5 rounded-full bg-slate-900 border border-slate-800 hover:border-cyber-accent/50 hover:text-cyber-accent transition-colors">
+                                    🧠 Disiplin & Manajemen Waktu
+                                </span>
+                                <span class="text-xs px-3 py-1.5 rounded-full bg-slate-900 border border-slate-800 hover:border-cyber-accent/50 hover:text-cyber-accent transition-colors">
+                                    🧠 Berpikir Kritis & Kreatif
+                                </span>
+                                <span class="text-xs px-3 py-1.5 rounded-full bg-slate-900 border border-slate-800 hover:border-cyber-accent/50 hover:text-cyber-accent transition-colors">
+                                    🧠 Adaptasi Cepat di Lingkungan Baru
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3">
+                            <div class="flex items-center space-x-2 border-b border-slate-800 pb-2">
+                                <i data-lucide="languages" class="h-4 w-4 text-cyber-accent"></i>
+                                <h4 class="text-xs font-mono uppercase tracking-widest text-slate-200 font-bold">BAHASA</h4>
+                            </div>
+                            <ul class="space-y-2 text-xs text-slate-300 font-mono">
+                                
+                                <li class="flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-cyber-accent"></span>
+                                    <span>Bahasa Indonesia (Native / Fasih)</span>
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-cyber-accent"></span>
+                                    <span>Bahasa Inggris (Dasar - Menengah)</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PANEL 3: CHRONOLOGY -->
+            <div id="panel-timeline" class="tab-panel hidden space-y-6">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-2 border-b border-slate-800 pb-2">
+                            <i data-lucide="graduation-cap" class="h-4.5 w-4.5 text-cyber-accent"></i>
+                            <h4 class="text-xs font-mono uppercase tracking-widest text-slate-200 font-bold">AKADEMIK / EDUCATION</h4>
+                        </div>
+                        <div class="space-y-4 relative pl-4 border-l border-slate-800">
+                            
+                            <div class="space-y-1 relative">
+                                <span class="absolute -left-[21px] top-1.5 w-3.5 h-3.5 rounded-full border-2 border-cyber-accent bg-black"></span>
+                                <div class="text-xs font-mono text-cyber-accent">2018 - 2021</div>
+                                <h5 class="text-sm font-extrabold text-white">SMAN 3 KOTA SERANG</h5>
+                                <p class="text-xs text-slate-400">Jurusan: Ilmu Pengetahuan Sosial (IPS)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-2 border-b border-slate-800 pb-2">
+                            <i data-lucide="briefcase" class="h-4.5 w-4.5 text-cyber-accent"></i>
+                            <h4 class="text-xs font-mono uppercase tracking-widest text-slate-200 font-bold">PENGALAMAN & ORGANISASI</h4>
+                        </div>
+                        <div class="space-y-4 relative pl-4 border-l border-slate-800">
+                            
+                            <div class="space-y-1 relative">
+                                <span class="absolute -left-[21px] top-1.5 w-3.5 h-3.5 rounded-full border-2 border-fuchsia-500 bg-black"></span>
+                                <div class="text-xs font-mono text-fuchsia-400">2019 - 2020</div>
+                                <h5 class="text-sm font-extrabold text-white">OSIS / Ekstrakurikuler SMAN 3 Kota Serang</h5>
+                                <p class="text-xs text-slate-400 font-serif italic">Anggota Divisi Dokumentasi & Multimedia</p>
+                                <p class="text-xs text-slate-400 leading-relaxed">Mengelola dokumentasi kegiatan sekolah, membuat desain pamflet digital untuk promosi acara sekolah, dan berkolaborasi dalam mengoordinasikan tim multimedia untuk acara pentas seni.</p>
+                            </div>
+                            
+                            <div class="space-y-1 relative">
+                                <span class="absolute -left-[21px] top-1.5 w-3.5 h-3.5 rounded-full border-2 border-cyan-400 bg-black"></span>
+                                <div class="text-xs font-mono text-cyan-400">2021 - Sekarang</div>
+                                <h5 class="text-sm font-extrabold text-white">Eksplorasi Mandiri & Freelance</h5>
+                                <p class="text-xs text-slate-400 font-bold">Web Development Enthusiast & Interface Designer</p>
+                                <p class="text-xs text-slate-400 leading-relaxed">Mempelajari desain UI/UX interaktif secara otodidaktik, membuat berbagai eksperimen layout web modern, mengimplementasikan optimasi performa halaman, serta membuat prototipe website berbasis HTML, CSS, dan JavaScript.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PANEL 4: PROJECTS -->
+            <div id="panel-projects" class="tab-panel hidden space-y-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    
+                    <div class="p-4 rounded-xl bg-slate-900/40 border border-slate-800 flex flex-col justify-between group hover:border-cyber-accent/50 transition-all">
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-center text-[10px] font-mono text-slate-500">
+                                <span>2024</span>
+                                <i data-lucide="terminal" class="h-3.5 w-3.5 text-cyber-accent"></i>
+                            </div>
+                            <h5 class="text-sm font-extrabold text-white">Neo-Slate Interactive Portfolio</h5>
+                            <p class="text-xs text-slate-400 leading-relaxed">Pengembangan website portofolio modern menggunakan HTML5, Tailwind CSS, dan animasi interaktif JavaScript untuk menghadirkan pengalaman visual berskala tinggi.</p>
+                        </div>
+                        <div class="flex flex-wrap gap-1 mt-3">
+                            <span class="text-[9px] font-mono px-2 py-0.5 rounded bg-black border border-slate-800 text-slate-300">HTML5</span><span class="text-[9px] font-mono px-2 py-0.5 rounded bg-black border border-slate-800 text-slate-300">Tailwind CSS</span><span class="text-[9px] font-mono px-2 py-0.5 rounded bg-black border border-slate-800 text-slate-300">JavaScript</span><span class="text-[9px] font-mono px-2 py-0.5 rounded bg-black border border-slate-800 text-slate-300">SEO Optimization</span>
+                        </div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900/40 border border-slate-800 flex flex-col justify-between group hover:border-cyber-accent/50 transition-all">
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-center text-[10px] font-mono text-slate-500">
+                                <span>2023</span>
+                                <i data-lucide="terminal" class="h-3.5 w-3.5 text-cyber-accent"></i>
+                            </div>
+                            <h5 class="text-sm font-extrabold text-white">Automated Data CV Generator</h5>
+                            <p class="text-xs text-slate-400 leading-relaxed">Pembuatan aplikasi mini berbasis web untuk pengisian biodata otomatis yang menghasilkan format CV siap pakai dengan desain responsif dan elegan.</p>
+                        </div>
+                        <div class="flex flex-wrap gap-1 mt-3">
+                            <span class="text-[9px] font-mono px-2 py-0.5 rounded bg-black border border-slate-800 text-slate-300">React.js</span><span class="text-[9px] font-mono px-2 py-0.5 rounded bg-black border border-slate-800 text-slate-300">Tailwind CSS</span><span class="text-[9px] font-mono px-2 py-0.5 rounded bg-black border border-slate-800 text-slate-300">Local Storage</span><span class="text-[9px] font-mono px-2 py-0.5 rounded bg-black border border-slate-800 text-slate-300">Canvas API</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <div class="flex items-center space-x-2 border-b border-slate-850 pb-2">
+                        <i data-lucide="award" class="h-4.5 w-4.5 text-cyber-accent"></i>
+                        <h4 class="text-xs font-mono uppercase tracking-widest text-slate-300 font-bold">SERTIFIKASI</h4>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        
+                        <div class="p-3 bg-slate-900/30 border border-slate-850 rounded-lg flex justify-between items-center text-xs">
+                            <div>
+                                <h6 class="font-bold text-slate-100">Dasar Pemrograman Web Interaktif</h6>
+                                <p class="text-[10px] text-slate-500 font-mono mt-0.5">Dicoding Indonesia</p>
+                            </div>
+                            <span class="text-[9px] font-mono px-2 py-0.5 rounded bg-[#0d0d15] border border-cyber-accent/30 text-cyber-accent">2023</span>
+                        </div>
+                        <div class="p-3 bg-slate-900/30 border border-slate-850 rounded-lg flex justify-between items-center text-xs">
+                            <div>
+                                <h6 class="font-bold text-slate-100">Responsive Web Design Academy</h6>
+                                <p class="text-[10px] text-slate-500 font-mono mt-0.5">FreeCodeCamp</p>
+                            </div>
+                            <span class="text-[9px] font-mono px-2 py-0.5 rounded bg-[#0d0d15] border border-cyber-accent/30 text-cyber-accent">2024</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- FOOTER DOCK -->
+        <footer class="text-center font-mono text-[10px] text-slate-600 mt-12 py-3 border-t border-slate-900/80">
+            SYSTEM CORE INTEGRITY LOADED // COMPILED FOR ARDAN TRI MAHARDIANSYAH © 2026
+        </footer>
+
+    </main>
+
+    <!-- INJECT JS SCRIPT -->
+    <script src="script.js"></script>
+</body>
+</html>
